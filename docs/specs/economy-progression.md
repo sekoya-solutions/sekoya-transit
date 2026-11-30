@@ -1,7 +1,8 @@
 # Economy Progression (V1)
 
-Status: **Draft from the economy balancing workshop (Issue [#73](https://github.com/sekoya-solutions/sekoya-transit/issues/73)). Pending owner review.**
-Rules live in [gameplay-systems.md](gameplay-systems.md); every number below lives in the content JSON files ([content-format.md](content-format.md)). The numbers are checked with the balance simulation ([ADR 0033](../adr/0033-headless-balance-simulation.md), [tool README](../../dotnet/SekoyaTransit.Balance/README.md)).
+Status: **Accepted.** Reviewed by the owner.
+
+Rules live in [gameplay-systems.md](gameplay-systems.md); every number below lives in the content JSON files ([content-format.md](content-format.md)). The balance simulation is the tool that checks those numbers ([ADR 0033](../adr/0033-headless-balance-simulation.md), [tool README](../../dotnet/SekoyaTransit.Balance/README.md)). The goals below are the aims from the economy workshop. The table under Simulation results is the historical run from before Issue [#314](https://github.com/sekoya-solutions/sekoya-transit/issues/314) and Issue [#318](https://github.com/sekoya-solutions/sekoya-transit/issues/318).
 
 ## Goals
 
@@ -13,13 +14,15 @@ One game year is 30 real minutes, so a two-hour session covers about four years 
 | Growth | 2–8 | Feeds processing industries, serves the town needs that appear as towns grow, adds rail for long freight routes, sees the first unlocks and saves for them. |
 | Expansion | 8–20 | Serves level 3 needs, adds vehicles as primary industries grow, replaces old vehicles with unlocked models. |
 
-Targets checked on Small maps (seeds 1–3, 20 game years each):
+Aims from the economy workshop (Issue [#73](https://github.com/sekoya-solutions/sekoya-transit/issues/73)), for Small maps (seeds 1–3, 20 game years each):
 
 - No bankruptcy for a steady player.
 - Each vehicle unlock is bought 6 months to 3 years after it appears; the last models may stay out of reach.
-- Company cash first reaches $1M after year 5 and $10M after year 15.
+- Company cash first reaches $1M after year 5 and $10M after year 15. These two cash aims stay from the workshop. Later runs recorded unlock waits and left these two cash aims unchanged.
 - A new route opportunity exists, or a new route is opened, in most years up to year 20.
 - A town receives its first level 3 good by year 10.
+
+A later measurement is separate from these aims. After Issue [#336](https://github.com/sekoya-solutions/sekoya-transit/issues/336), a contract-driven simulated player on a Small map with 10 towns (seeds 1 to 3) bought each unlock 0 to 24 months after it appeared. That result is recorded in the vehicle-timeline lever below and in [gameplay-systems.md](gameplay-systems.md).
 
 ## Levers
 
@@ -40,7 +43,7 @@ Targets checked on Small maps (seeds 1–3, 20 game years each):
 
 Before the workshop, with the old data, the simulated player had $1M by year 3–4 and $10M by year 10, bought every unlock in the month it appeared, and had no new route to build after year 3.
 
-With the data shipped before Issue [#314](https://github.com/sekoya-solutions/sekoya-transit/issues/314) (Small map, 20 years, `dotnet run --project dotnet/SekoyaTransit.Balance -c Release`). Issue #314 cut vehicle upkeep on purpose to speed up earnings, and Issue #318 set cargo prices by level and doubled the contract reward; neither re-ran the simulation, so these figures are out of date:
+The table below is the historical run on the data shipped before Issue [#314](https://github.com/sekoya-solutions/sekoya-transit/issues/314) (Small map, 20 years, `dotnet run --project dotnet/SekoyaTransit.Balance -c Release`). Issue #314 then cut vehicle upkeep to speed up earnings, and Issue [#318](https://github.com/sekoya-solutions/sekoya-transit/issues/318) set cargo prices by level and doubled the contract reward. Neither change re-ran the simulation. The table records that earlier run:
 
 | Check | Seed 1 | Seed 2 | Seed 3 |
 | --- | --- | --- | --- |
@@ -56,8 +59,8 @@ With the data shipped before Issue [#314](https://github.com/sekoya-solutions/se
 | Wait for `truck_mk4` (1918) | 7 months | 10 months | 8 months |
 | `loco_mk4` (1922), `truck_mk5` (1926), `loco_mk5` (1930) | Not reached | Not reached | Not reached |
 
-Known gaps:
+What that run showed:
 
-- `loco_mk2` can be bought at once on a rich map, and `truck_mk3` waits up to 3.7 years. The simulated player replaces its whole fleet right after each unlock, which delays the next one; a human who upgrades gradually reaches `truck_mk3` sooner.
-- Medium maps are richer (more industries in reach): on seed 1 the player has $1M in 1905 and buys every unlock the month it appears. Per-size tuning is follow-up work.
-- The simulated player ends with about 400 vehicles on a Small map, above the 200-vehicle load test of Issue [#70](https://github.com/sekoya-solutions/sekoya-transit/issues/70).
+- On a rich map in that run, `loco_mk2` was bought at once, and `truck_mk3` waited up to 3.7 years. The simulated player replaced its whole fleet right after each unlock, which delayed the next one.
+- On the Medium map, seed 1, that run reached $1M in 1905 and bought every unlock the month it appeared, because more industries were in reach. Prices, vehicle costs, cargo income (distance pay included), unlock dates, and growth stay the same on Small, Medium, and Large (Issue [#307](https://github.com/sekoya-solutions/sekoya-transit/issues/307)).
+- That run ended with about 400 vehicles on a Small map. The load test in Issue [#70](https://github.com/sekoya-solutions/sekoya-transit/issues/70) covered 200 vehicles.

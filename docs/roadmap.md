@@ -112,7 +112,7 @@ Known open follow-ups (not scheduled):
 
 - Delete the unreachable pre-27 save migrations.
 - Remove the unused selected-vehicle map tint.
-- Refresh the unlock timings in [economy-progression.md](specs/economy-progression.md); further balance tuning (for example per map size) re-runs the balance simulation.
+- Refresh the unlock timings in [economy-progression.md](specs/economy-progression.md). A new balance simulation waits for the owner's go.
 - Minimap ([#39](https://github.com/sekoya-solutions/sekoya-transit/issues/39), closed as not planned until V2 is scoped).
 - Loans with interest (deferred from V1).
 - Higher-quality AI art generation and production art placement ([art-pipeline.md](specs/art-pipeline.md)); the Issue #16 ComfyUI study validated feasibility only.

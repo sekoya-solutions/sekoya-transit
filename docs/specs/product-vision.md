@@ -1,6 +1,6 @@
 # Product Vision and Scope
 
-Status: **Draft from product discovery. Pending owner review.**
+Status: **Accepted.** Reviewed by the owner. The Unity version, the render pipeline, and the simulation architecture are deprecated in this document; those choices are recorded in [ADR 0001](../adr/0001-unity-version.md), [ADR 0002](../adr/0002-render-pipeline.md), and [ADR 0003](../adr/0003-simulation-architecture.md).
 
 ## Vision
 
@@ -20,18 +20,20 @@ Build transport infrastructure, move cargo and passengers along production chain
 | Terrain | Flat tiles | Slopes, water, bridges, tunnels | Terraforming |
 | Vehicles | Orders/routes, capacity affecting load/unload time and costs, running costs | Depots, servicing, aging | |
 | Opponents | Single player, no AI | AI opponents | Multiplayer |
-| Industries | Production chains, present at start plus random spawning | | |
+| Industries | Production chains, present at start | | Random spawning |
 | Late-game money sink | Vehicle unlocks and expansion | Player-built factories | Monthly maintenance per road tile, rail tile and station; reduced pay for town deliveries beyond the town's monthly demand (owner decision, Issue [#334](https://github.com/sekoya-solutions/sekoya-transit/issues/334)) |
-| Towns | See "Towns" below | | |
+| Towns | See "Towns" below | | Transport inside a town |
 | Finance | Money, vehicle running costs, bankruptcy/game over when cash reaches zero | Loans with interest; infrastructure costs | |
 | Goals | Sandbox, score/company value, achievements (milestones), contracts (time-limited delivery goals) | | |
 | Maps | Seeded procedural generation, sizes S/M/L (128/256/512 tiles per side) | | |
 | Time | Real-time with pause and speed controls | | |
 | Camera / navigation | Pan and zoom (mouse and keyboard) | Minimap for quick navigation | |
 
-## Towns (V1 intent)
+## Towns
 
-Towns have populations that need transport inside and outside the town, and random resource needs. They grow slowly when people are transported or needs are satisfied, which brings more people and more complex needs. Exact V1 minimum to be scoped in a dedicated session.
+In V1, towns have populations and freight needs. They grow when those needs are met, which brings more people and more complex needs. Passengers and mail travel between towns. The rules are in [gameplay-systems.md](gameplay-systems.md).
+
+In V3+, a town is a collection of buildings and roads, and transport inside the town is part of play.
 
 ## Presentation and platform
 
@@ -54,4 +56,3 @@ Towns have populations that need transport inside and outside the town, and rand
 ## Open topics
 
 - Detailed gameplay rules are in [gameplay-systems.md](gameplay-systems.md).
-- Unity version, render pipeline, and architecture choices (to be proposed as Architecture Decision Records).
