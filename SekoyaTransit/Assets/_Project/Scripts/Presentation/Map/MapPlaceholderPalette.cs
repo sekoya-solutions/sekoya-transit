@@ -16,7 +16,7 @@ namespace SekoyaTransit.Presentation.Map
         /// <summary>Road vehicle marker when carrying cargo (placeholder orange-red).</summary>
         public static readonly Color32 RoadVehicleLoaded = new Color32(230, 90, 40, 255);
 
-        /// <summary>Road vehicle marker when selected in the Vehicles route editor (bright cyan).</summary>
+        /// <summary>Road vehicle marker when selected in the Vehicles panel (bright cyan).</summary>
         public static readonly Color32 RoadVehicleSelected = new Color32(80, 255, 255, 255);
 
         /// <summary>Rail vehicle marker (placeholder mint when empty).</summary>
@@ -25,7 +25,7 @@ namespace SekoyaTransit.Presentation.Map
         /// <summary>Rail vehicle marker when carrying cargo (placeholder deep teal).</summary>
         public static readonly Color32 RailVehicleLoaded = new Color32(20, 120, 130, 255);
 
-        /// <summary>Rail vehicle marker when selected in the Vehicles route editor (bright cyan).</summary>
+        /// <summary>Rail locomotive marker when selected in the Vehicles panel (bright cyan). Wagons stay <see cref="RailWagon"/>.</summary>
         public static readonly Color32 RailVehicleSelected = new Color32(80, 255, 255, 255);
 
         /// <summary>Rail wagon marker trailing the locomotive (slightly cooler mint).</summary>

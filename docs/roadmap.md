@@ -34,6 +34,7 @@ V2 is a stream of individual issues (fixes, then evolutions from the V2 scope in
 
 | Area | Issue | Result |
 | --- | --- | --- |
+| Presentation | [#367](https://github.com/sekoya-solutions/sekoya-transit/issues/367) | Selecting a vehicle card in the Vehicles panel highlights that card and tints the truck or locomotive cyan on the map. Wagons keep their color. Closing the panel or selling the vehicle clears the highlight. An unassigned vehicle can be selected but is not drawn, so the map shows no tint. |
 | Save and docs | [#366](https://github.com/sekoya-solutions/sekoya-transit/issues/366) | Save migrations for formats 1 through 26 removed; a save older than format 27 is still rejected and format 27 still migrates to format 34. The product vision, the gameplay spec, and the economy spec are Accepted and match later decisions: random spawning and transport inside a town are V3+, and prices, costs, cargo income, unlock dates, and growth stay the same on every map size. ADR 0020 is Accepted. |
 | Tests and CI | [#363](https://github.com/sekoya-solutions/sekoya-transit/issues/363) | CI skips the .NET job, reported as skipped so it still satisfies branch protection, when every changed file is Markdown; the Markdown checks always run. |
 | Docs | [#362](https://github.com/sekoya-solutions/sekoya-transit/issues/362) | `AGENTS.md` keeps only the rules specific to this project. |
@@ -112,7 +113,6 @@ V2 is a stream of individual issues (fixes, then evolutions from the V2 scope in
 
 Known open follow-ups (not scheduled):
 
-- Select a vehicle in the Vehicles panel and highlight it on the map ([#367](https://github.com/sekoya-solutions/sekoya-transit/issues/367)).
 - Refresh the unlock timings in [economy-progression.md](specs/economy-progression.md). A new balance simulation waits for the owner's go.
 - Minimap ([#39](https://github.com/sekoya-solutions/sekoya-transit/issues/39), closed as not planned until V2 is scoped).
 - Loans with interest (deferred from V1).

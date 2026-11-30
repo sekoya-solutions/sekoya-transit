@@ -63,6 +63,7 @@ namespace SekoyaTransit.UI.Shell
         /// </summary>
         public void SetOpen(bool open)
         {
+            bool closing = IsOpen && !open;
             IsOpen = open;
             if (open)
             {
@@ -72,7 +73,18 @@ namespace SekoyaTransit.UI.Shell
             else
             {
                 Panel.AddToClassList(_hiddenClass);
+                if (closing)
+                {
+                    OnClosed();
+                }
             }
+        }
+
+        /// <summary>
+        /// Runs after the panel goes from open to closed. The vehicles panel clears its selection here (Issue #367).
+        /// </summary>
+        protected virtual void OnClosed()
+        {
         }
 
         /// <summary>
