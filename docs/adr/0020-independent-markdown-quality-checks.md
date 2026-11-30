@@ -1,6 +1,6 @@
 # ADR 0020: Independent Markdown quality checks
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-10-20
 - Deciders: Owner
 
@@ -16,7 +16,7 @@
 
 ## Decision
 
-Proposed: add an independent Markdown quality job to the existing CI workflow.
+Add an independent Markdown quality job to the existing CI workflow.
 
 - Use markdownlint-cli2 for style checks and lychee for local and external link checks, including local anchor fragments.
 - Collect only tracked Markdown paths with `git ls-files -- '*.md' '*.markdown'`.
@@ -25,11 +25,10 @@ Proposed: add an independent Markdown quality job to the existing CI workflow.
 - Keep necessary lint exceptions narrow: no project line-width convention exists; structured GitHub templates have established formats; accepted ADRs must not be reformatted.
 - Exclude private GitHub repository/project links and the owner-local WebGL preview from external requests. Continue checking local links and fragments.
 
-The proposed workflow and configurations are documented in [ci.yml](../../.github/workflows/ci.yml), [markdownlint configuration](../../.markdownlint-cli2.jsonc), and [lychee configuration](../../.lychee.toml). Lychee's `anchor-only` fragment mode checks local Markdown headings without attempting text-fragment resolution. Locally, run `markdownlint-cli2 --config .markdownlint-cli2.jsonc` and `lychee --verbose --no-progress --config .lychee.toml`, passing each command the tracked Markdown paths reported by `git ls-files -- '*.md' '*.markdown'`.
+The workflow and configurations are documented in [ci.yml](../../.github/workflows/ci.yml), [markdownlint configuration](../../.markdownlint-cli2.jsonc), and [lychee configuration](../../.lychee.toml). Lychee's `anchor-only` fragment mode checks local Markdown headings without attempting text-fragment resolution. Locally, run `markdownlint-cli2 --config .markdownlint-cli2.jsonc` and `lychee --verbose --no-progress --config .lychee.toml`, passing each command the tracked Markdown paths reported by `git ls-files -- '*.md' '*.markdown'`.
 
 ## Consequences
 
 - Markdown checks report independently and do not consume Unity runner time.
 - The initial lint baseline requires whitespace/table-format fixes in non-ADR documentation; accepted ADRs remain unchanged.
 - Private and owner-local external URLs cannot be verified by CI, but relative links and fragments remain in scope.
-- This decision remains proposed pending owner approval.

@@ -36,7 +36,7 @@ flowchart LR
 
 ## V2 so far
 
-V1 was done on 2026-10-29. V2 is a stream of single issues, 71 delivered by 2026-11-18 ([roadmap](roadmap.md)). The main ones:
+V1 was done on 2026-10-29. V2 is a stream of single issues, 75 delivered by 2026-11-30 ([roadmap](roadmap.md)). The main ones:
 
 - **Original art:** towns, industries, vehicles of five tiers, stations, roads, rails and ground as original Grok Imagine sprites ([ADR 0035](adr/0035-original-map-sprites-from-grok-imagine.md)).
 - **French:** a full translation and a language chooser; the first launch follows the system or browser language ([Issue #338](https://github.com/sekoya-solutions/sekoya-transit/issues/338)).

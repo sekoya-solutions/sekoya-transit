@@ -34,7 +34,9 @@ V2 is a stream of individual issues (fixes, then evolutions from the V2 scope in
 
 | Area | Issue | Result |
 | --- | --- | --- |
+| Save and docs | [#366](https://github.com/sekoya-solutions/sekoya-transit/issues/366) | Save migrations for formats 1 through 26 removed; a save older than format 27 is still rejected and format 27 still migrates to format 34. The product vision, the gameplay spec, and the economy spec are Accepted and match later decisions: random spawning and transport inside a town are V3+, and prices, costs, cargo income, unlock dates, and growth stay the same on every map size. ADR 0020 is Accepted. |
 | Tests and CI | [#363](https://github.com/sekoya-solutions/sekoya-transit/issues/363) | CI skips the .NET job, reported as skipped so it still satisfies branch protection, when every changed file is Markdown; the Markdown checks always run. |
+| Docs | [#362](https://github.com/sekoya-solutions/sekoya-transit/issues/362) | `AGENTS.md` keeps only the rules specific to this project. |
 | Docs | [#358](https://github.com/sekoya-solutions/sekoya-transit/issues/358) | ADR 0036 corrected: the Recorder's two runtime assemblies and Timeline are in the players (8.8 KB, unused by the game), measured on the published demo. |
 | Docs | [#356](https://github.com/sekoya-solutions/sekoya-transit/issues/356) | README presented for the public demo and portfolio (screenshots and an animation made by the capture tool, key figures with sources) and a refreshed case study in [portfolio.md](portfolio.md). |
 | Tools | [#352](https://github.com/sekoya-solutions/sekoya-transit/issues/352) | Editor capture tool: promotional screenshots and short clips made again from committed shot files and a save written by the balance tool ([ADR 0036](adr/0036-editor-capture-tool.md)). |
@@ -110,9 +112,8 @@ V2 is a stream of individual issues (fixes, then evolutions from the V2 scope in
 
 Known open follow-ups (not scheduled):
 
-- Delete the unreachable pre-27 save migrations.
-- Remove the unused selected-vehicle map tint.
-- Refresh the unlock timings in [economy-progression.md](specs/economy-progression.md); further balance tuning (for example per map size) re-runs the balance simulation.
+- Select a vehicle in the Vehicles panel and highlight it on the map ([#367](https://github.com/sekoya-solutions/sekoya-transit/issues/367)).
+- Refresh the unlock timings in [economy-progression.md](specs/economy-progression.md). A new balance simulation waits for the owner's go.
 - Minimap ([#39](https://github.com/sekoya-solutions/sekoya-transit/issues/39), closed as not planned until V2 is scoped).
 - Loans with interest (deferred from V1).
 - Higher-quality AI art generation and production art placement ([art-pipeline.md](specs/art-pipeline.md)); the Issue #16 ComfyUI study validated feasibility only.
