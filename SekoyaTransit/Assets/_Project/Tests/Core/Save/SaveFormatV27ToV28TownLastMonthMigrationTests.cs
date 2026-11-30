@@ -34,6 +34,19 @@ namespace SekoyaTransit.Core.Tests.Save
             SaveSnapshot migrated = CurrentSaveMigrations.CreatePipeline().Migrate(v27);
 
             Assert.That(migrated.FormatVersion, Is.EqualTo(SaveSnapshot.CurrentFormatVersion));
+            Assert.That(SaveSnapshot.CurrentFormatVersion, Is.EqualTo(34));
+            Assert.That(SaveSnapshot.MinimumLoadableFormatVersion, Is.EqualTo(27));
+        }
+
+        [Test]
+        public void Pipeline_BeforeFormat27_IsRefusedAsTooOld()
+        {
+            SaveSnapshot v26 = SaveSnapshot.Capture(24284UL, Tick.Zero, CreateWorld(24284UL)).WithFormatVersion(26);
+
+            SaveFormatTooOldException exception = Assert.Throws<SaveFormatTooOldException>(
+                () => CurrentSaveMigrations.CreatePipeline().Migrate(v26))!;
+
+            Assert.That(exception.FormatVersion, Is.EqualTo(26));
         }
 
         [Test]
