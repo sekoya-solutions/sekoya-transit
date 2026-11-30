@@ -32,7 +32,7 @@ An Architecture Decision Record (ADR) captures one significant technical decisio
 | [0017](0017-map-rendering-approach-and-performance-budgets.md) | Map rendering approach (mesh chunks) and performance budgets | Accepted |
 | [0018](0018-audio-approach.md) | V1 audio approach (CC0 assets; no mixer asset) | Accepted |
 | [0019](0019-unity-package-selection.md) | Unity package selection | Accepted |
-| [0020](0020-independent-markdown-quality-checks.md) | Independent Markdown quality checks | Proposed |
+| [0020](0020-independent-markdown-quality-checks.md) | Independent Markdown quality checks | Accepted |
 | [0021](0021-unity-ci-minute-budget.md) | Unity CI minute budget (EditMode on `main` only; platform builds manual except the demo deploy) | Accepted |
 | [0022](0022-pcg32-random-generator.md) | PCG32 random number generator | Accepted |
 | [0023](0023-fixed-point-representation.md) | Fixed-point representation | Accepted |
