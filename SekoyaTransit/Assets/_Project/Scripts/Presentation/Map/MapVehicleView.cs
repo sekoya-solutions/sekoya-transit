@@ -93,8 +93,8 @@ namespace SekoyaTransit.Presentation.Map
         }
 
         /// <summary>
-        /// Optional providers for the vehicle currently selected in the Vehicles route editor.
-        /// Selected moving vehicles use a distinct highlight color on the map.
+        /// Optional providers for the vehicle currently selected in the Vehicles panel (Issue #367).
+        /// The selected truck or locomotive uses a distinct cyan tint; wagons keep their normal color.
         /// </summary>
         public void SetSelectedVehicleProviders(
             Func<int?>? selectedVehicleIdProvider,
@@ -105,7 +105,7 @@ namespace SekoyaTransit.Presentation.Map
         }
 
         /// <summary>
-        /// Optional provider for the road vehicle id currently selected in the Vehicles route editor.
+        /// Optional provider for the road vehicle id currently selected in the Vehicles panel.
         /// Prefer <see cref="SetSelectedVehicleProviders"/> when rail selection is also used.
         /// </summary>
         public void SetSelectedVehicleIdProvider(Func<int?>? selectedVehicleIdProvider)

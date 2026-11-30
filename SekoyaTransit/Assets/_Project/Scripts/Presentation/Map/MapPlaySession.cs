@@ -465,6 +465,14 @@ namespace SekoyaTransit.Presentation.Map
             _eventSubscriptions.Add(_events.Subscribe<DeliveryIncomeEvent>(OnDeliveryIncome));
 
             BindShell(shell);
+            if (shell != null)
+            {
+                MapPlayShell selectionShell = shell;
+                VehicleMapSelection.Pass(
+                    _vehicleView,
+                    () => selectionShell.SelectedVehicleId,
+                    () => selectionShell.SelectedVehicleKind);
+            }
 
             _vehicleView.Sync();
             _industryCargoLabels.Sync();

@@ -375,6 +375,18 @@ namespace SekoyaTransit.UI.Shell
         public int? SelectedTownId => _lists?.SelectedTownId;
 
         /// <summary>
+        /// Gets the kind of the vehicle selected in the Vehicles panel, or null when that panel is closed or nothing
+        /// is selected (Issue #367). The map tint reads this on every sync.
+        /// </summary>
+        public VehicleListKind? SelectedVehicleKind => _lists?.SelectedVehicleKind;
+
+        /// <summary>
+        /// Gets the id of the vehicle selected in the Vehicles panel, or null when that panel is closed or nothing
+        /// is selected. Road and rail ids are separate, so <see cref="SelectedVehicleKind"/> is required with it.
+        /// </summary>
+        public int? SelectedVehicleId => _lists?.SelectedVehicleId;
+
+        /// <summary>
         /// Gets whether an industry row is selected in the industries list.
         /// </summary>
         public bool HasSelectedIndustry => _lists != null && _lists.HasSelectedIndustry;

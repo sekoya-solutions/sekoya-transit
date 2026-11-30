@@ -489,6 +489,18 @@
     border-color: rgb(220, 70, 70);
 }
 
+/* Selected card (Issue #367): cyan border over the profit or loss tint, matching the map highlight. */
+.vehicles-row--selected {
+    border-color: rgb(80, 255, 255);
+    border-width: 3px;
+    border-left-width: 8px;
+    border-left-color: rgb(80, 255, 255);
+}
+
+.vehicles-row--selected .vehicles-row-title {
+    color: rgb(180, 255, 255);
+}
+
 .vehicles-row-info {
     flex-shrink: 0;
 }

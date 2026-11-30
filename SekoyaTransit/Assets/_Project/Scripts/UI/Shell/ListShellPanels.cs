@@ -351,12 +351,25 @@ namespace SekoyaTransit.UI.Shell
         public bool HasSelectedIndustry => _selection.HasIndustry;
 
         /// <summary>
+        /// Gets the kind of the vehicle selected in the vehicles panel, or null when that panel is closed or nothing
+        /// is selected (Issue #367).
+        /// </summary>
+        public VehicleListKind? SelectedVehicleKind => _vehicles.SelectedKind;
+
+        /// <summary>
+        /// Gets the id of the vehicle selected in the vehicles panel, or null when that panel is closed or nothing
+        /// is selected. Road and rail ids are separate, so <see cref="SelectedVehicleKind"/> is required with it.
+        /// </summary>
+        public int? SelectedVehicleId => _vehicles.SelectedId;
+
+        /// <summary>
         /// Supplies the panel data and command callbacks from Presentation and resets selections.
         /// </summary>
         public void Bind(ListPanelBindings bindings)
         {
             _bindings = bindings ?? throw new ArgumentNullException(nameof(bindings));
             _selection.Clear();
+            _vehicles.ClearSelection();
             for (int index = 0; index < _panels.Length; index++)
             {
                 _panels[index].Refresh(force: true);

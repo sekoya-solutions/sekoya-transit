@@ -52,7 +52,9 @@ namespace SekoyaTransit.UI.Shell
     /// Vehicles list panel (Issue #178, reworked in Issue #280): one card per owned vehicle with its cargo, route link,
     /// last month finances (green when profitable, red otherwise) and sell and wagon buttons. Unassigned vehicles come
     /// last under their own heading. While a station is selected on the map it lists only the vehicles of the routes
-    /// that stop there; vehicles are bought from the routes window.
+    /// that stop there; vehicles are bought from the routes window. Clicking a card, outside its sell button, route
+    /// link and wagon buttons, selects that vehicle so the map can tint it (Issue #367). Closing the panel clears the
+    /// selection.
     /// </summary>
     public sealed class VehiclesPanelController : ShellPanelController
     {
@@ -65,6 +67,29 @@ namespace SekoyaTransit.UI.Shell
         private readonly ICargoIconSource? _cargoIcons;
         private readonly List<RowBinding> _rows = new List<RowBinding>();
         private int _lastVehicleFingerprint = int.MinValue;
+        private VehicleListKind? _selectedKind;
+        private int? _selectedId;
+
+        /// <summary>
+        /// Gets the kind of the selected vehicle, or null when the panel is closed or nothing is selected.
+        /// </summary>
+        public VehicleListKind? SelectedKind => IsOpen ? _selectedKind : null;
+
+        /// <summary>
+        /// Gets the id of the selected vehicle, or null when the panel is closed or nothing is selected.
+        /// Road and rail ids are separate, so the kind is required to tell them apart.
+        /// </summary>
+        public int? SelectedId => IsOpen ? _selectedId : null;
+
+        /// <summary>
+        /// Clears the selection and its card highlight. Selling the selected vehicle and closing the panel both do this.
+        /// </summary>
+        public void ClearSelection()
+        {
+            _selectedKind = null;
+            _selectedId = null;
+            ApplySelectionHighlight();
+        }
 
         /// <summary>
         /// Initializes the controller over the vehicles panel elements.
@@ -96,7 +121,15 @@ namespace SekoyaTransit.UI.Shell
         public override void Dispose()
         {
             ClearRows();
+            _selectedKind = null;
+            _selectedId = null;
             _lastVehicleFingerprint = int.MinValue;
+        }
+
+        /// <inheritdoc />
+        protected override void OnClosed()
+        {
+            ClearSelection();
         }
 
         /// <inheritdoc />
@@ -132,6 +165,8 @@ namespace SekoyaTransit.UI.Shell
                     _rows[index].AddWagon!.SetEnabled(item.WagonCount < item.MaxWagons && state.CanAffordWagon);
                 }
             }
+
+            ApplySelectionHighlight();
         }
 
         private void RebuildRows(IReadOnlyList<VehicleListItem> vehicles, VehiclesPanelState state, CultureInfo culture)
@@ -223,11 +258,24 @@ namespace SekoyaTransit.UI.Shell
 
                 Button sell = CreateButton(VehiclesViewModel.FormatSell(item, Text, culture), out _);
                 sell.AddToClassList("vehicles-row-sell");
-                Action sellHandler = () => Act(() => _actions.SellVehicle(kind, vehicleId));
+                Action sellHandler = () => Act(() =>
+                {
+                    _actions.SellVehicle(kind, vehicleId);
+                    if (IsSelected(kind, vehicleId) && !ContainsVehicle(kind, vehicleId))
+                    {
+                        _selectedKind = null;
+                        _selectedId = null;
+                    }
+                });
                 sell.clicked += sellHandler;
                 actions.Add(sell);
+                EventCallback<ClickEvent> clickHandler = evt => OnCardClick(evt, row, routeLink, kind, vehicleId);
+                row.RegisterCallback(clickHandler);
                 _list.Add(row);
                 _rows.Add(new RowBinding(
+                    kind,
+                    vehicleId,
+                    row,
                     title,
                     cargo,
                     addWagonLine,
@@ -238,8 +286,81 @@ namespace SekoyaTransit.UI.Shell
                     sellWagon,
                     sellWagonHandler,
                     routeLink,
-                    routeHandler));
+                    routeHandler,
+                    clickHandler));
             }
+
+            ApplySelectionHighlight();
+        }
+
+        // A click on the card selects it. The sell button, the wagon buttons and the route link keep their own actions
+        // and do not change the selection (Issue #367). Button clicks bubble after their own handler, so the target is
+        // checked instead of relying on the order of the two.
+        private void OnCardClick(
+            ClickEvent evt,
+            VisualElement row,
+            Label? routeLink,
+            VehicleListKind kind,
+            int vehicleId)
+        {
+            if (IsSelectionExcluded(row, evt.target as VisualElement, routeLink))
+            {
+                return;
+            }
+
+            _selectedKind = kind;
+            _selectedId = vehicleId;
+            ApplySelectionHighlight();
+        }
+
+        private static bool IsSelectionExcluded(VisualElement row, VisualElement? target, Label? routeLink)
+        {
+            VisualElement? current = target;
+            while (current != null && current != row)
+            {
+                if (current is Button || (routeLink != null && current == routeLink))
+                {
+                    return true;
+                }
+
+                current = current.parent;
+            }
+
+            return false;
+        }
+
+        private void ApplySelectionHighlight()
+        {
+            for (int index = 0; index < _rows.Count; index++)
+            {
+                RowBinding binding = _rows[index];
+                binding.Row.EnableInClassList(
+                    "vehicles-row--selected",
+                    IsSelected(binding.Kind, binding.Id));
+            }
+        }
+
+        private bool IsSelected(VehicleListKind kind, int vehicleId)
+        {
+            return _selectedKind.HasValue
+                && _selectedKind.Value == kind
+                && _selectedId.HasValue
+                && _selectedId.Value == vehicleId;
+        }
+
+        private bool ContainsVehicle(VehicleListKind kind, int vehicleId)
+        {
+            IReadOnlyList<VehicleListItem> vehicles = _vehiclesProvider();
+            for (int index = 0; index < vehicles.Count; index++)
+            {
+                VehicleListItem item = vehicles[index];
+                if (item.Kind == kind && item.Id == vehicleId)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         // A button whose label is a line with the cash icon; the label ignores the pointer so the button gets every click.
@@ -317,6 +438,8 @@ namespace SekoyaTransit.UI.Shell
                 {
                     binding.RouteLink.UnregisterCallback(binding.RouteHandler);
                 }
+
+                binding.Row.UnregisterCallback(binding.ClickHandler);
             }
 
             _rows.Clear();
@@ -325,6 +448,9 @@ namespace SekoyaTransit.UI.Shell
         private sealed class RowBinding
         {
             public RowBinding(
+                VehicleListKind kind,
+                int id,
+                VisualElement row,
                 Label title,
                 TextLineView cargo,
                 TextLineView? addWagonLine,
@@ -335,8 +461,12 @@ namespace SekoyaTransit.UI.Shell
                 Button? sellWagon,
                 Action? sellWagonHandler,
                 Label? routeLink,
-                EventCallback<ClickEvent>? routeHandler)
+                EventCallback<ClickEvent>? routeHandler,
+                EventCallback<ClickEvent> clickHandler)
             {
+                Kind = kind;
+                Id = id;
+                Row = row;
                 Title = title;
                 Cargo = cargo;
                 AddWagonLine = addWagonLine;
@@ -348,7 +478,16 @@ namespace SekoyaTransit.UI.Shell
                 SellWagonHandler = sellWagonHandler;
                 RouteLink = routeLink;
                 RouteHandler = routeHandler;
+                ClickHandler = clickHandler;
             }
+
+            public VehicleListKind Kind { get; }
+
+            public int Id { get; }
+
+            public VisualElement Row { get; }
+
+            public EventCallback<ClickEvent> ClickHandler { get; }
 
             public Label Title { get; }
 
