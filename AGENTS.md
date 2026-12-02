@@ -1,6 +1,6 @@
 # Agent Instructions — sekoya-transit
 
-Standing rules for **every** AI agent/model/chat working on this project. The owner's general rules, valid in every project, are in `~/.claude/AGENTS.md`; this file adds the rules specific to this project and takes precedence where the two conflict.
+Standing rules for **every** AI agent/model/chat working on this project. The owner's general rules, valid in every project, live in the private `agent-rules` repository; `~/.claude/AGENTS.md` only loads them. This file adds the rules specific to this project and takes precedence where the two conflict.
 
 ## 1. Project context
 
@@ -47,4 +47,4 @@ Standing rules for **every** AI agent/model/chat working on this project. The ow
 
 ## 3. Maintaining this file
 
-- Project-specific rules go here; rules for every project go in `~/.claude/AGENTS.md` (see its "Maintaining these rules" section).
+- Project-specific rules go here; rules for every project go in the private `agent-rules` repository (`~/.claude/AGENTS.md` only loads that file; see its "Maintaining these rules" section).
